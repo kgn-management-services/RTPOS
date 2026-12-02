@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Depends, Header, Request
 from pydantic import BaseModel
-import uvicorn
+
 
 from security import decrypt_secret, verify_password, issue_token, verify_token
 
@@ -210,6 +210,6 @@ def create_portal_session(body: LaunchRequest, request: Request, emp=Depends(get
         "cookies": cookies,
     }
 
-
 if __name__ == "__main__":
+    import uvicorn
     uvicorn.run("server:app", host="0.0.0.0", port=int(os.getenv("PORT", "5000")))
