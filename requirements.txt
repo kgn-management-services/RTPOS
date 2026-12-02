@@ -4,3 +4,4 @@ python-dotenv
 cryptography
 requests
 beautifulsoup4
+uvicorn
